@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="A private Claude web usage and reset monitor." />
+  <title>Claude Usage Monitor</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Claude Usage Monitor home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Claude<span class="brand-light"> Monitor</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="privacy-pill"><span class="privacy-dot"></span> Private by design</span>
+        <a class="icon-link" href="https://claude.ai/settings/usage" target="_blank" rel="noreferrer" aria-label="Open Claude usage settings" title="Open Claude Usage"><span>↗</span></a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL USAGE CONTROL ROOM</div>
+      <div class="hero-row">
+        <div>
+          <h1>Know when Claude<br><em>is ready again.</em></h1>
+          <p class="hero-copy">A quiet little monitor for your Claude session and weekly limits. No password sharing. No chat-content collection.</p>
+        </div>
+        <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core"><span>C</span></div><i class="orbit-dot dot-a"></i><i class="orbit-dot dot-b"></i></div>
+      </div>
+    </section>
+
+    <section class="status-grid" aria-label="Usage status">
+      <article class="panel main-status">
+        <div class="panel-head"><div><div class="micro-label">LIVE MONITOR</div><h2>Claude availability</h2></div><span id="connectionPill" class="status-chip status-idle"><span class="chip-dot"></span><span id="connectionText">Not connected</span></span></div>
+        <div class="availability-row">
+          <div class="availability-icon" id="availabilityIcon"><span>◎</span></div>
+          <div class="availability-text"><div id="availabilityTitle" class="availability-title">Waiting for your browser</div><div id="availabilityDetail" class="muted">Open Claude Settings → Usage after installing the extension.</div></div>
+        </div>
+        <div class="progress-track"><div id="activityBar" class="progress-fill"></div></div>
+        <div class="status-foot"><span id="lastSeen">No usage data received yet</span><span id="sourceLabel">Source: Claude.ai</span></div>
+      </article>
+
+      <article class="panel reset-card">
+        <div class="panel-head"><div><div class="micro-label">FIVE-HOUR WINDOW</div><h2>Current session</h2></div><span class="card-glyph">◷</span></div>
+        <div id="sessionReset" class="reset-value">—</div>
+        <div id="sessionCaption" class="reset-caption">Waiting for Claude Usage page</div>
+        <div class="mini-divider"></div>
+        <div class="card-bottom"><span class="muted">Session reset</span><span id="sessionAt" class="small-strong">Not detected</span></div>
+      </article>
+
+      <article class="panel reset-card">
+        <div class="panel-head"><div><div class="micro-label">WEEKLY ALLOWANCE</div><h2>Weekly limit</h2></div><span class="card-glyph">▦</span></div>
+        <div id="weeklyReset" class="reset-value">—</div>
+        <div id="weeklyCaption" class="reset-caption">Waiting for Claude Usage page</div>
+        <div class="mini-divider"></div>
+        <div class="card-bottom"><span class="muted">Weekly reset</span><span id="weeklyAt" class="small-strong">Not detected</span></div>
+      </article>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel setup-panel">
+        <div class="panel-head"><div><div class="micro-label">GET CONNECTED</div><h2>Connect your browser</h2></div><span class="step-count">01 — 03</span></div>
+        <div class="steps">
+          <div class="step"><span class="step-no">01</span><div><strong>Create your private pairing key</strong><p>Generate a random key for this dashboard. It lets your extension update only your monitor.</p></div><button id="generateKey" class="button button-secondary">Generate key</button></div>
+          <div class="step"><span class="step-no">02</span><div><strong>Install the browser extension</strong><p>Use the Safari package on macOS, or load the same extension source in a Chromium browser.</p></div><a class="button button-secondary" href="/setup.html">Setup guide <span>↗</span></a></div>
+          <div class="step"><span class="step-no">03</span><div><strong>Open Claude Usage</strong><p>Sign in normally, then leave <a href="https://claude.ai/settings/usage" target="_blank" rel="noreferrer">Settings → Usage</a> open to keep the monitor refreshed.</p></div><a class="button button-primary" href="https://claude.ai/settings/usage" target="_blank" rel="noreferrer">Open Claude <span>↗</span></a></div>
+        </div>
+        <div class="key-box">
+          <div class="key-label-row"><label for="pairingKey">YOUR PAIRING KEY</label><span id="keyState" class="key-state">Not generated</span></div>
+          <div class="key-entry"><input id="pairingKey" type="password" placeholder="Generate a key to connect your extension" readonly autocomplete="off" /><button id="toggleKey" class="icon-button" title="Show or hide key" aria-label="Show or hide key">◉</button><button id="copyKey" class="button button-secondary" disabled>Copy key</button></div>
+          <p class="tiny-note">Keep this key private. It is a one-device pairing secret, not your Claude password.</p>
+        </div>
+      </article>
+
+      <article class="panel alerts-panel">
+        <div class="panel-head"><div><div class="micro-label">NOTIFICATION CENTER</div><h2>Recent activity</h2></div><span class="activity-count" id="activityCount">0</span></div>
+        <div id="activityList" class="activity-list"><div class="empty-activity"><span class="empty-icon">⌁</span><strong>Nothing to report yet</strong><p>Usage checks and reset events will appear here once your browser is connected.</p></div></div>
+        <div class="notification-note"><span class="notification-icon">♢</span><p><strong>Browser alerts are local.</strong> Your extension can notify you even when this dashboard tab is closed, as long as Claude is open in your browser.</p></div>
+      </article>
+    </section>
+
+    <footer class="footer"><span>CLAUDE USAGE MONITOR <span class="footer-sep">/</span> PERSONAL TOOL</span><span>Usage snapshots only · No chat content stored</span><a href="/setup.html">Installation & privacy</a></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

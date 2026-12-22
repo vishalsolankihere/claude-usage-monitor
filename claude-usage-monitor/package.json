@@ -1,0 +1,8 @@
+{
+  "name": "claude-usage-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Privacy-first monitor for Claude web usage resets",
+  "scripts": { "dev": "vercel dev", "deploy": "vercel --prod" }
+}
